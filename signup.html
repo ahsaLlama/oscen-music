@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Oscen Learning</title>
+  <link href="https://fonts.googleapis.com/css?family=Lexend+Deca" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+<!-- Copy the .header and .navbar blocks from index.html here so every page matches. -->
+<div class="main">
+  <div class="auth-card">
+    <h2>Create an account</h2>
+    <form id="signupForm">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password (8+ characters)</label>
+      <!-- autocomplete="new-password" lets password managers offer a strong one -->
+      <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+      <button type="submit">Create account</button>
+    </form>
+    <p id="formMessage" class="form-message" aria-live="polite"></p>
+    <p>Already registered? <a href="login.html">Log in</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

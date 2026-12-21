@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<title>Log in | Oscen</title>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo">♪</span>Oscen</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="booking.html">Booking</a>
+  <a class="l" href="signup.html" id="signupLink">Sign up</a>
+  <a class="l" href="mybookings.html" id="myBookingsTab" style="display:none;">My Bookings</a>
+  <a class="l" href="tutordashboard.html" id="tutorTab" style="display:none;">Tutor Dashboard</a>
+  <a class="l" href="login.html" id="authLink">Login</a>
+</nav>
+<main class="split">
+  <aside class="side"><div><h1>Welcome back.</h1><p>Log in to book lessons, see what's coming up, and pick up where you left off.</p></div>
+  <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></aside>
+  <section class="formside"><div class="card">
+    <h2>Log in</h2><p class="sub">Students, tutors and admins all log in here.</p>
+    <!-- No action attribute: js/auth.js handles the submit and talks to Supabase -->
+    <form id="loginForm" novalidate>
+      <label class="f" for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label class="f" for="password">Password</label>
+      <div class="pw"><input id="password" type="password" autocomplete="current-password" required>
+      <button type="button" id="showPw" aria-label="Show password">Show</button></div>
+      <div class="row"><span></span><a href="#" id="forgotLink">Forgot your password?</a></div>
+      <button class="btn" type="submit">Log in</button>
+      <!-- aria-live makes screen readers announce messages -->
+      <p class="msg" id="formMessage" aria-live="polite"></p>
+    </form>
+    <p style="font-size:14px">New to Oscen? <a href="signup.html" style="color:var(--teal);font-weight:600">Create an account</a></p>
+  </div></section>
+</main>
+<!-- ORDER MATTERS: library, then our connection, then scripts that use it -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

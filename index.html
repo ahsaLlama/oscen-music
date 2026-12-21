@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oscen Music Lessons | Piano, theory and composition</title>
+<meta name="description" content="One-to-one piano, music theory and composition lessons at home or online.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo">♪</span>Oscen</a>
+  <a class="l sec" href="#lessons">Lessons</a>
+  <a class="l sec" href="#tutor">Tutor</a>
+  <a class="l sec" href="#reviews">Reviews</a>
+  <a class="l" href="booking.html">Booking</a>
+  <a class="l" href="signup.html" id="signupLink">Sign up</a>
+  <!-- Hidden by default; js/nav.js reveals them for the right role after login -->
+  <a class="l" href="mybookings.html" id="myBookingsTab" style="display:none;">My Bookings</a>
+  <a class="l" href="tutordashboard.html" id="tutorTab" style="display:none;">Tutor Dashboard</a>
+  <!-- nav.js turns this into "Logout" when someone is signed in -->
+  <a class="l" href="login.html" id="authLink">Login</a>
+  <a class="cta" href="booking.html">Book a lesson</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Music lessons that meet you where you are.</h1>
+      <p class="lead">Piano, music theory and composition with a tutor who adapts to you, at home or online. Start from scratch, prepare for a grade, or just learn the songs you love.</p>
+      <a class="btn" href="#book">Book your first lesson</a>
+    </div>
+    <div class="panel" id="book">
+      <h2>Book a lesson</h2>
+      <label for="lesson">Lesson</label>
+      <select id="lesson"><option>Piano</option><option>Music Theory</option><option>Composition</option></select>
+      <label>How</label>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="home" checked><span>At my home</span></label>
+        <label id="onl"><input type="radio" name="mode" value="online"><span>Online (£5 off)</span></label>
+      </div>
+      <div class="price"><span>Per hour</span><b id="price">£15</b></div>
+      <a class="btn" id="goBook" href="booking.html">Choose a time</a>
+      <p class="note" id="note">Log in or create a free account to pay and confirm.</p>
+    </div>
+  </div>
+  <div class="keys" id="keys" aria-label="Play the piano"></div>
+</header>
+
+<section id="lessons"><div class="wrap">
+  <h2 class="s">What you can learn</h2>
+  <p class="sub">Every lesson is one-to-one and planned around your goals.</p>
+  <div class="lessons">
+    <div class="lesson"><h3>Piano</h3><p>Work through the graded curriculum, learn your favourite songs, or play along with others and train your ear.</p><div class="p">£15/hr<small>at home</small></div></div>
+    <div class="lesson"><h3>Music Theory</h3><p>Understand what makes music work: how it is written, how to write it yourself and, for advanced students, how to interpret it.</p><div class="p">£15/hr<small>£10 online</small></div></div>
+    <div class="lesson"><h3>Composition</h3><p>Learn to write your own music using free software, Sibelius or BandLab.</p><div class="p">£15/hr<small>£10 online</small></div></div>
+  </div>
+</div></section>
+
+<section style="background:var(--surface)"><div class="wrap">
+  <h2 class="s">How it works</h2>
+  <p class="sub">From sign-up to your first lesson in a few minutes.</p>
+  <div class="steps">
+    <div><b>Create an account</b><span>Free, and it keeps all your bookings in one place.</span></div>
+    <div><b>Pick a time and pay</b><span>Choose a slot, at home or online, and pay securely.</span></div>
+    <div><b>Learn</b><span>Your tutor visits you or joins by video, and adds notes after each lesson.</span></div>
+  </div>
+</div></section>
+
+<section id="tutor"><div class="wrap tutor">
+  <div class="photo">Tutor photo</div>
+  <div>
+    <h2 class="s">Meet Naomi</h2>
+    <p>I've been learning piano since I was 7. I also play bass and flute, but piano will always be my strong suit. I promise to find the best way for you to learn, because music should always be fun and exciting.</p>
+    <div class="creds"><span>Piano Grade 8</span><span>Theory Grade 5</span><span>Bass and flute</span></div>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <h2 class="s">What students say</h2><p class="sub"> </p>
+  <div class="quotes">
+    <blockquote>She is amazing at teaching piano!<cite>Stephen</cite></blockquote>
+    <blockquote>I improved so fast in just a few weeks.<cite>Alex</cite></blockquote>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 10px;font-weight:800">Oscen Music Lessons</p>
+  <a href="mailto:Naomi.lama@oscenmusic.co.uk">Email</a><a href="https://www.instagram.com/oscen_music/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+</div></footer>
+
+<!-- ORDER MATTERS: Supabase library, then our connection, then the scripts that use it -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<title>Book a lesson | Oscen</title>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo">♪</span>Oscen</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="booking.html">Booking</a>
+  <a class="l" href="signup.html" id="signupLink">Sign up</a>
+  <a class="l" href="mybookings.html" id="myBookingsTab" style="display:none;">My Bookings</a>
+  <a class="l" href="tutordashboard.html" id="tutorTab" style="display:none;">Tutor Dashboard</a>
+  <a class="l" href="login.html" id="authLink">Login</a>
+</nav>
+<main class="page">
+<div>
+  <h1>Book a lesson</h1><p class="lead">Pick what you want to learn, then choose a time. You'll pay securely at the end.</p>
+  <section class="step"><h2><span>1</span>Lesson</h2>
+    <label class="f" for="lesson" style="margin-top:0">What would you like to learn?</label>
+    <select id="lesson"></select> <!-- filled from the services table by js/booking.js -->
+    <label class="f">Where</label>
+    <div class="seg"><label><input type="radio" name="mode" value="home" checked>At my home</label>
+    <label id="onl"><input type="radio" name="mode" value="online">Online (cheaper)</label></div>
+    <p class="hint" id="modeNote"></p></section>
+  <section class="step"><h2><span>2</span>Tutor</h2><div id="tutors"></div></section>
+  <section class="step"><h2><span>3</span>Date and time</h2>
+    <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+    <div class="slots" id="slots" role="group" aria-label="Choose a time"></div></section>
+</div>
+<aside class="sum" aria-live="polite"><h2>Your lesson</h2>
+  <dl><dt>Lesson</dt><dd id="sL">-</dd><dt>Where</dt><dd id="sM">-</dd><dt>Tutor</dt><dd id="sT">-</dd><dt>When</dt><dd id="sW">Choose a time</dd></dl>
+  <div class="total"><span>Total (1 hour)</span><b id="sP">-</b></div>
+  <button class="btn y" id="pay" disabled>Pay and confirm</button>
+  <p class="msg" id="formMessage"></p>
+  <p class="small" id="payNote">Choose a time to continue.</p></aside>
+</main>
+<!-- ORDER MATTERS: library, then our connection, then scripts that use it -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

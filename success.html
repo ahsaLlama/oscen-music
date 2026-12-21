@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<title>Payment received | Oscen</title>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo">♪</span>Oscen</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="booking.html">Booking</a>
+  <a class="l" href="signup.html" id="signupLink">Sign up</a>
+  <a class="l" href="mybookings.html" id="myBookingsTab" style="display:none;">My Bookings</a>
+  <a class="l" href="tutordashboard.html" id="tutorTab" style="display:none;">Tutor Dashboard</a>
+  <a class="l" href="login.html" id="authLink">Login</a>
+</nav>
+<main class="bk">
+<div class="done"><h1>Thank you, you're booked.</h1>
+<p>Your payment was received and your lesson is confirmed. It can take a few seconds to show as "Paid" in your bookings, and Stripe will email you a receipt.</p>
+<a class="btn" href="mybookings.html">View my bookings</a></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/nav.js"></script>
+
+</body>
+</html>

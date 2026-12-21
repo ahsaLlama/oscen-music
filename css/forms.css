@@ -1,0 +1,10 @@
+/* css/forms.css: styles for login/signup (and later booking) forms.
+   Link it AFTER styles.css so these rules can override where needed. */
+.auth-card { max-width: 420px; margin: 2rem auto; }              /* narrow centred column: easy to read and tap */
+.auth-card label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+.auth-card input { width: 100%; padding: .7rem; font: inherit; border: 1px solid #888; border-radius: 6px; box-sizing: border-box; }
+.auth-card input:focus-visible, .auth-card button:focus-visible { outline: 3px solid #1b5fd1; outline-offset: 2px; } /* visible keyboard focus */
+.auth-card button { margin-top: 1.25rem; width: 100%; padding: .8rem; font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 6px; background: #1b5fd1; color: #fff; }
+.form-message { min-height: 1.5rem; margin-top: 1rem; }
+.form-message.error { color: #b00020; }
+.form-message.ok    { color: #146c2e; }

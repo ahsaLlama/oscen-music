@@ -1,0 +1,22 @@
+# =====================================================================
+# .htaccess: server settings for Fasthosts Linux (Apache) hosting.
+# Put in the same folder as index.html (the htdocs folder).
+# =====================================================================
+
+# Show our own "page not found" page
+ErrorDocument 404 /404.html
+
+# Don't list folder contents if someone visits a folder address
+Options -Indexes
+
+# ---------------------------------------------------------------------
+# HTTPS and www redirects.
+# TURN THESE ON ONLY AFTER the SSL certificate for your domain is active
+# (check by opening https://www.oscenmusic.co.uk). To turn on, delete the "# " at the start
+# of each line below. Turning them on before the certificate works will make the site unreachable.
+# ---------------------------------------------------------------------
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://www.oscenmusic.co.uk%{REQUEST_URI} [L,R=301]
+# RewriteCond %{HTTP_HOST} ^oscenmusic\.co\.uk$ [NC]
+# RewriteRule ^ https://www.oscenmusic.co.uk%{REQUEST_URI} [L,R=301]

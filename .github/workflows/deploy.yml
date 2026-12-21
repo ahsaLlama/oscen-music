@@ -1,0 +1,45 @@
+# =====================================================================
+# Deploys the website to Fasthosts every time you push to the "main" branch on GitHub.
+# It copies ONLY the website files (not the supabase folder, which holds your SQL and
+# function code), then uploads them to the hosting's "htdocs" folder over SFTP.
+# Needs five "Repository secrets" in GitHub (Settings > Secrets and variables > Actions):
+#   FASTHOSTS_HOST      the server name or IP address from the Fasthosts control panel
+#   FASTHOSTS_USER      the FTP/SSH username
+#   FASTHOSTS_PASSWORD  the FTP/SSH password
+#   FASTHOSTS_PORT      22 (or 1022 on clustered accounts)
+#   FASTHOSTS_PATH      the web folder as it appears after you log in, e.g. /htdocs
+# =====================================================================
+name: Deploy to Fasthosts
+
+on:
+  push:
+    branches: [main]          # runs on every push to main
+  workflow_dispatch:          # also gives you a "Run workflow" button in the Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Collect only the website files
+        run: |
+          mkdir _site
+          cp *.html _site/
+          cp -r css js _site/
+          [ -d images ] && cp -r images _site/ || true
+          [ -f .htaccess ] && cp .htaccess _site/ || true
+          ls -la _site
+
+      - name: Upload to Fasthosts over SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+        with:
+          server: ${{ secrets.FASTHOSTS_HOST }}
+          port: ${{ secrets.FASTHOSTS_PORT }}
+          username: ${{ secrets.FASTHOSTS_USER }}
+          password: ${{ secrets.FASTHOSTS_PASSWORD }}
+          sftp_only: true
+          local_path: './_site/*'
+          remote_path: ${{ secrets.FASTHOSTS_PATH }}
+          delete_remote_files: false      # never delete anything already on the server

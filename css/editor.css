@@ -1,0 +1,26 @@
+/* css/editor.css: styles for the tutor-profile editor (js/tutor-editor.js).
+   Self-contained so it looks the same on the Admin page and on the homepage.
+   Uses the colour variables (--surface, --line, --teal ...) that both pages define. */
+.te{margin:12px 0}
+.te .te-msg{min-height:1.4rem;margin:0 0 10px;font-size:14px}.te .te-msg.err{color:var(--err,#b00020)}.te .te-msg.ok{color:var(--ok,#146c2e)}
+.te .te-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink)}
+.te .wide{grid-column:1/-1}
+.te label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.te input[type=text],.te input[type=number],.te textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.te input[type=file]{width:100%;font:inherit;color:var(--ink)}
+.te textarea{resize:vertical}
+.te select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.te .te-check{display:flex;gap:8px;align-items:center;font-weight:400}.te .te-check input{width:auto}
+.te .te-hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.te .te-btns{display:flex;gap:10px;flex-wrap:wrap}
+.te .te-btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:10px;padding:11px 20px;cursor:pointer}
+.te .te-btn.te-ghost{background:none;color:var(--teal)}.te .te-btn:disabled{opacity:.5;cursor:wait}
+.te .te-list{margin-top:14px}
+.te .te-item{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;color:var(--ink)}
+.te .te-off{opacity:.6}
+.te .te-thumb{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.te .te-info{flex:1;min-width:200px}.te .te-info small{display:block;color:var(--muted)}
+.te .te-actions{display:flex;gap:8px}
+.te .te-actions button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.te .te-actions .te-danger{color:var(--err,#b00020);border-color:var(--err,#b00020)}
+.te button:focus-visible,.te input:focus-visible,.te textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
